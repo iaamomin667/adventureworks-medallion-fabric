@@ -1,0 +1,23 @@
+{
+  "namingConvention": "{source_schema}_{source_table} in lowercase, no brackets, no spaces. Example: Sales.SalesOrderHeader -> sales_salesorderheader",
+  "source": {
+    "server": "Kadiwal\\SQLEXPRESS",
+    "database": "AdventureWorks2025",
+    "connectivity": "On-premises data gateway (the gateway that can see Kadiwal\\SQLEXPRESS)"
+  },
+  "sinkLakehouse": "LH_Bronze",
+  "items": [
+    {"sourceSchema": "Sales", "sourceTable": "SalesOrderHeader", "sinkLakehouse": "LH_Bronze", "sinkTable": "sales_salesorderheader", "watermarkColumn": "ModifiedDate", "primaryKey": ["SalesOrderID"]},
+    {"sourceSchema": "Sales", "sourceTable": "SalesOrderDetail", "sinkLakehouse": "LH_Bronze", "sinkTable": "sales_salesorderdetail", "watermarkColumn": "ModifiedDate", "primaryKey": ["SalesOrderID", "SalesOrderDetailID"]},
+    {"sourceSchema": "Sales", "sourceTable": "Customer", "sinkLakehouse": "LH_Bronze", "sinkTable": "sales_customer", "watermarkColumn": "ModifiedDate", "primaryKey": ["CustomerID"]},
+    {"sourceSchema": "Person", "sourceTable": "Person", "sinkLakehouse": "LH_Bronze", "sinkTable": "person_person", "watermarkColumn": "ModifiedDate", "primaryKey": ["BusinessEntityID"]},
+    {"sourceSchema": "Sales", "sourceTable": "Store", "sinkLakehouse": "LH_Bronze", "sinkTable": "sales_store", "watermarkColumn": "ModifiedDate", "primaryKey": ["BusinessEntityID"]},
+    {"sourceSchema": "Production", "sourceTable": "Product", "sinkLakehouse": "LH_Bronze", "sinkTable": "production_product", "watermarkColumn": "ModifiedDate", "primaryKey": ["ProductID"]},
+    {"sourceSchema": "Production", "sourceTable": "ProductSubcategory", "sinkLakehouse": "LH_Bronze", "sinkTable": "production_productsubcategory", "watermarkColumn": "ModifiedDate", "primaryKey": ["ProductSubcategoryID"]},
+    {"sourceSchema": "Production", "sourceTable": "ProductCategory", "sinkLakehouse": "LH_Bronze", "sinkTable": "production_productcategory", "watermarkColumn": "ModifiedDate", "primaryKey": ["ProductCategoryID"]},
+    {"sourceSchema": "Sales", "sourceTable": "SalesTerritory", "sinkLakehouse": "LH_Bronze", "sinkTable": "sales_salesterritory", "watermarkColumn": "ModifiedDate", "primaryKey": ["TerritoryID"]},
+    {"sourceSchema": "Sales", "sourceTable": "SalesPerson", "sinkLakehouse": "LH_Bronze", "sinkTable": "sales_salesperson", "watermarkColumn": "ModifiedDate", "primaryKey": ["BusinessEntityID"]},
+    {"sourceSchema": "Sales", "sourceTable": "SalesTerritoryHistory", "sinkLakehouse": "LH_Bronze", "sinkTable": "sales_salesterritoryhistory", "watermarkColumn": "ModifiedDate", "primaryKey": ["BusinessEntityID", "StartDate"]},
+    {"sourceSchema": "Production", "sourceTable": "ProductCostHistory", "sinkLakehouse": "LH_Bronze", "sinkTable": "production_productcosthistory", "watermarkColumn": "ModifiedDate", "primaryKey": ["ProductID", "StartDate"]}
+  ]
+}

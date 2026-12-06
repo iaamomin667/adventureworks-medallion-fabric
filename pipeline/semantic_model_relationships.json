@@ -1,0 +1,25 @@
+{
+  "model": "Direct Lake on LH_Gold",
+  "dateTable": "dim_date",
+  "dateTableColumn": "Date",
+  "note": "Create only ONE relationship from each fact to dim_date. Prefer OrderDate -> dim_date.Date (matches the Power BI model). Do not also relate OrderDateKey -> DateKey or you will get ambiguous paths. Mark dim_date as the date table.",
+  "relationships": [
+    {"fromTable": "fact_sales_order_line", "fromColumn": "OrderDate", "toTable": "dim_date", "toColumn": "Date", "cardinality": "many-to-one", "crossFilter": "single (dim to fact)"},
+    {"fromTable": "fact_sales_order_line", "fromColumn": "CustomerKey", "toTable": "dim_customer", "toColumn": "CustomerKey", "cardinality": "many-to-one", "crossFilter": "single (dim to fact)"},
+    {"fromTable": "fact_sales_order_line", "fromColumn": "ProductKey", "toTable": "dim_product", "toColumn": "ProductKey", "cardinality": "many-to-one", "crossFilter": "single (dim to fact)"},
+    {"fromTable": "fact_sales_order_line", "fromColumn": "SalesPersonKey", "toTable": "dim_salesperson", "toColumn": "SalesPersonKey", "cardinality": "many-to-one", "crossFilter": "single (dim to fact)"},
+    {"fromTable": "fact_sales_order_line", "fromColumn": "TerritoryKey", "toTable": "dim_territory", "toColumn": "TerritoryKey", "cardinality": "many-to-one", "crossFilter": "single (dim to fact)"},
+    {"fromTable": "fact_sales_order_line", "fromColumn": "SalesPersonVersionKey", "toTable": "dim_salesperson_scd2", "toColumn": "SalesPersonVersionKey", "cardinality": "many-to-one", "crossFilter": "single (dim to fact)", "optional": true, "note": "SCD2 version valid on the order date. Not in the original Power BI model; add if you want historical territory."},
+    {"fromTable": "fact_order_header", "fromColumn": "OrderDate", "toTable": "dim_date", "toColumn": "Date", "cardinality": "many-to-one", "crossFilter": "single (dim to fact)"},
+    {"fromTable": "fact_order_header", "fromColumn": "CustomerKey", "toTable": "dim_customer", "toColumn": "CustomerKey", "cardinality": "many-to-one", "crossFilter": "single (dim to fact)"},
+    {"fromTable": "fact_order_header", "fromColumn": "SalesPersonKey", "toTable": "dim_salesperson", "toColumn": "SalesPersonKey", "cardinality": "many-to-one", "crossFilter": "single (dim to fact)"},
+    {"fromTable": "fact_order_header", "fromColumn": "TerritoryKey", "toTable": "dim_territory", "toColumn": "TerritoryKey", "cardinality": "many-to-one", "crossFilter": "single (dim to fact)"}
+  ],
+  "suggestedMeasures": [
+    {"name": "Revenue", "table": "fact_sales_order_line", "dax": "Revenue = SUM ( fact_sales_order_line[LineRevenue] )"},
+    {"name": "Cost", "table": "fact_sales_order_line", "dax": "Cost = SUM ( fact_sales_order_line[LineCost] )"},
+    {"name": "Margin", "table": "fact_sales_order_line", "dax": "Margin = SUM ( fact_sales_order_line[LineMargin] )"},
+    {"name": "Orders", "table": "fact_order_header", "dax": "Orders = DISTINCTCOUNT ( fact_order_header[SalesOrderID] )"},
+    {"name": "Order Lines", "table": "fact_sales_order_line", "dax": "Order Lines = COUNTROWS ( fact_sales_order_line )"}
+  ]
+}

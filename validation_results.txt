@@ -1,0 +1,67 @@
+BRONZE row counts (LH_Bronze, Copy-style names + audit columns)
+  LH_Bronze.sales_salesorderheader                 31,465
+  LH_Bronze.sales_salesorderdetail                121,317
+  LH_Bronze.sales_customer                         19,820
+  LH_Bronze.person_person                          19,972
+  LH_Bronze.sales_store                               701
+  LH_Bronze.production_product                        504
+  LH_Bronze.production_productsubcategory              37
+  LH_Bronze.production_productcategory                  4
+  LH_Bronze.sales_salesterritory                       10
+  LH_Bronze.sales_salesperson                          17
+  LH_Bronze.sales_salesterritoryhistory                17
+  LH_Bronze.production_productcosthistory             395
+SILVER good / quarantine rows (LH_Silver)
+  LH_Silver.sales_order_header                     31,465 / 0
+  LH_Silver.sales_order_detail                    121,317 / 0
+  LH_Silver.customer                               19,820 / 0
+  LH_Silver.person                                 19,972 / 0
+  LH_Silver.store                                     701 / 0
+  LH_Silver.product                                   504 / 0
+  LH_Silver.product_subcategory                        37 / 0
+  LH_Silver.product_category                            4 / 0
+  LH_Silver.sales_territory                            10 / 0
+  LH_Silver.sales_person                               17 / 0
+  LH_Silver.sales_territory_history                    17 / 0
+  LH_Silver.product_cost_history                      395 / 0
+  LH_Silver.salesperson_territory_scd2                 20 / 0
+GOLD row counts (LH_Gold)
+  LH_Gold.dim_date                                  1,461
+  LH_Gold.dim_territory                                11
+  LH_Gold.dim_salesperson                              18
+  LH_Gold.dim_salesperson_scd2                         21
+  LH_Gold.dim_customer                             19,820
+  LH_Gold.dim_product                                 504
+  LH_Gold.fact_sales_order_line                   121,317
+  LH_Gold.fact_order_header                        31,465
+  LH_Gold.dq_results                                   17
+KEY NUMBERS
+  fact lines            121,317
+  orders                31,465
+  customers (ordered)   19,119
+  revenue               109,846,381.399888
+  cost                  97,288,600.800800
+  margin                12,557,780.599088
+  header SubTotal sum   109,846,381.4039
+  header line-sum       109,846,381.3999
+  header rows           31,465
+DATA QUALITY (LH_Gold.dq_results)
+ id  severity     failed  check
+  1  Error             0  Orders without any line
+  2  Error             0  Order lines without a header
+  3  Error             0  Header SubTotal <> SUM(LineTotal) (tolerance 0.01)
+  4  Error             0  Orphan CustomerKey (fact -> dim_customer)
+  5  Error             0  Orphan ProductKey (fact -> dim_product)
+  6  Error             0  Orphan TerritoryKey (fact -> dim_territory)
+  7  Error             0  Orphan SalesPersonKey (fact -> dim_salesperson)
+  8  Error             0  Orphan OrderDateKey (fact -> dim_date)
+  9  Error             0  Orphan SalesPersonVersionKey (fact -> dim_salesperson_scd2)
+ 10  Error             0  Fact grain: duplicate order lines
+ 11  Error             0  Fact rows minus silver detail rows (must be 0)
+ 12  Info         66,740  BAD-JOIN DEMO: extra rows if cost history were joined on ProductID only
+ 13  Warning          64  Order lines with no cost period (fallback to Product.StandardCost)
+ 14  Warning           0  Quarantined order headers
+ 15  Warning           0  Quarantined order lines
+ 16  Error             0  Row conservation: bronze order headers vs silver + quarantine
+ 17  Error             0  Row conservation: bronze order lines vs silver + quarantine
+GATE: 0 blocking error(s), 1 warning(s)
