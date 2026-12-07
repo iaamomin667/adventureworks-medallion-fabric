@@ -133,7 +133,11 @@ The full walkthrough is in [`FABRIC_SETUP.md`](FABRIC_SETUP.md).
 
 ## Screenshots
 
-<!-- Replace the placeholders below with real screenshots in docs/images/ -->
+### End-to-end lineage (Fabric workspace)
+
+![Workspace lineage](docs/images/lineage.png)
+
+SQL Server (on-prem gateway) feeds `PL_Bronze_Ingest` into `LH_Bronze`, then `NB_Silver` and `NB_Gold` build `LH_Silver` and `LH_Gold`. `NB_DQ_Checks` runs the quality gate, and `PL_AW_Medallion_Master` orchestrates everything, with an Outlook failure alert.
 
 | Master pipeline (canvas) | Successful end-to-end run |
 |---|---|
@@ -143,14 +147,6 @@ The full walkthrough is in [`FABRIC_SETUP.md`](FABRIC_SETUP.md).
 |---|---|
 | ![QC results](docs/images/qc-results.png) | ![Semantic model](docs/images/semantic-model.png) |
 
-**Screenshots to add to `docs/images/`:**
-- `master-pipeline.png`: the master pipeline canvas, showing the chain and the two arrows into `Email_On_Failure`
-- `bronze-ingest.png`: `PL_Bronze_Ingest`, showing Precheck → ForEach
-- `run-succeeded.png`: the Output tab of the green end-to-end run
-- `schedule.png`: the daily 05:00 Central schedule
-- `qc-results.png`: the `dq_results` table or the QC notebook output (GATE line)
-- `semantic-model.png`: the Direct Lake model relationship view, or a Power BI report page
-- `failure-email.png` (optional): the failure email from a deliberate test failure
 
 ---
 
