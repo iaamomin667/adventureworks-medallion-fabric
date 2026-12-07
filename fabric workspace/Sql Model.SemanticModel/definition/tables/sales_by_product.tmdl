@@ -1,0 +1,99 @@
+table sales_by_product
+	lineageTag: 95e03fc2-80f2-4018-8ba5-b0a464811ef7
+	sourceLineageTag: [dbo].[sales_by_product]
+
+	column SalesOrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: fa854dea-52ff-4693-ab7f-c9d413f87ad5
+		sourceLineageTag: SalesOrderID
+		summarizeBy: count
+		sourceColumn: SalesOrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesOrderDetailID
+		dataType: int64
+		formatString: 0
+		lineageTag: 45930e01-2ef6-4c3c-acdb-85c6c9f4b782
+		sourceLineageTag: SalesOrderDetailID
+		summarizeBy: none
+		sourceColumn: SalesOrderDetailID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 108dbdf2-f34d-428f-9608-db47027bd40a
+		sourceLineageTag: OrderDate
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: int64
+		formatString: 0
+		lineageTag: 9dc1a3ef-dd82-4cc7-9dea-eb2c7c7956b4
+		sourceLineageTag: CustomerID
+		summarizeBy: count
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: 204882d1-c794-42a8-96e8-8ef3eced7dbc
+		sourceLineageTag: ProductName
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 5b9ae10d-17b9-4445-b808-464e89c71193
+		sourceLineageTag: Category
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcategory
+		dataType: string
+		lineageTag: dd6446b0-5e8d-4850-afde-f2f7e2bd7cd0
+		sourceLineageTag: Subcategory
+		summarizeBy: none
+		sourceColumn: Subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderQty
+		dataType: int64
+		formatString: 0
+		lineageTag: b0e0c2a5-fda1-4625-b130-f43f4b08c940
+		sourceLineageTag: OrderQty
+		summarizeBy: sum
+		sourceColumn: OrderQty
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineTotal
+		dataType: double
+		lineageTag: 04cb5927-2e66-4dc1-8c0c-0e589a9ae36f
+		sourceLineageTag: LineTotal
+		summarizeBy: sum
+		sourceColumn: LineTotal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition sales_by_product = entity
+		mode: directLake
+		source
+			entityName: sales_by_product
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_Gold'
+

@@ -1,0 +1,49 @@
+table dq_results
+	lineageTag: 5291a80a-7a75-445c-9ea3-baf6f4080979
+	sourceLineageTag: [dbo].[dq_results]
+
+	column check_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 567cf4b3-0e3a-4bb5-b2c2-9cf617d44e86
+		sourceLineageTag: check_id
+		summarizeBy: sum
+		sourceColumn: check_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column check_name
+		dataType: string
+		lineageTag: 1bdf62c4-612b-4fa4-b013-dfcd16a661e5
+		sourceLineageTag: check_name
+		summarizeBy: none
+		sourceColumn: check_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column severity
+		dataType: string
+		lineageTag: 027bac20-a371-4ebc-b6aa-fd6c6486e0ea
+		sourceLineageTag: severity
+		summarizeBy: none
+		sourceColumn: severity
+
+		annotation SummarizationSetBy = Automatic
+
+	column failed_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: f2d0bfe6-be60-4bb2-9a39-0e2ff1937f9c
+		sourceLineageTag: failed_rows
+		summarizeBy: sum
+		sourceColumn: failed_rows
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dq_results = entity
+		mode: directLake
+		source
+			entityName: dq_results
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_Gold'
+

@@ -1,0 +1,222 @@
+table fact_sales_order_line
+	lineageTag: bd2ac443-5782-4819-888f-c39f2273ea8d
+	sourceLineageTag: [dbo].[fact_sales_order_line]
+
+	column SalesOrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: 939c8d38-8351-41cd-a7eb-90ebb9c01590
+		sourceLineageTag: SalesOrderID
+		summarizeBy: count
+		sourceColumn: SalesOrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesOrderDetailID
+		dataType: int64
+		formatString: 0
+		lineageTag: e1708be6-c3dc-4d39-acb7-8ac8afa1e87f
+		sourceLineageTag: SalesOrderDetailID
+		summarizeBy: none
+		sourceColumn: SalesOrderDetailID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesOrderNumber
+		dataType: string
+		lineageTag: 089443f8-db3e-4219-87c6-fa027bd7aa9e
+		sourceLineageTag: SalesOrderNumber
+		summarizeBy: none
+		sourceColumn: SalesOrderNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f67e4a16-89bc-4073-a392-3b0a03cda6ea
+		sourceLineageTag: OrderDate
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 6baf3948-a1e0-419b-a31d-8fcf32b1c715
+		sourceLineageTag: OrderDateKey
+		summarizeBy: count
+		sourceColumn: OrderDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 7307da23-81cb-48e2-8ab6-81d7e5526d9c
+		sourceLineageTag: CustomerKey
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: a52f3ff1-eab1-4686-93a1-835c85bb59d9
+		sourceLineageTag: ProductKey
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesPersonKey
+		dataType: int64
+		formatString: 0
+		lineageTag: dca46d33-b80a-4bf7-8a9f-bd51603c113d
+		sourceLineageTag: SalesPersonKey
+		summarizeBy: none
+		sourceColumn: SalesPersonKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesPersonVersionKey
+		dataType: int64
+		formatString: 0
+		lineageTag: c962bbf5-5e3c-419c-92f3-842a7fb44c0a
+		sourceLineageTag: SalesPersonVersionKey
+		summarizeBy: none
+		sourceColumn: SalesPersonVersionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column TerritoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 687f851c-ae76-47d8-86ea-08bfc1328a66
+		sourceLineageTag: TerritoryKey
+		summarizeBy: none
+		sourceColumn: TerritoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channel
+		dataType: string
+		lineageTag: 6664447e-44b0-4958-867f-6f3f6cd5238d
+		sourceLineageTag: Channel
+		summarizeBy: none
+		sourceColumn: Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderStatus
+		dataType: string
+		lineageTag: 81a4d424-a4b8-401f-8730-348af538df28
+		sourceLineageTag: OrderStatus
+		summarizeBy: none
+		sourceColumn: OrderStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column StatusRoute
+		dataType: string
+		lineageTag: b1e4bc23-d5f7-496c-937f-966d777f6476
+		sourceLineageTag: StatusRoute
+		summarizeBy: none
+		sourceColumn: StatusRoute
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderQty
+		dataType: int64
+		formatString: 0
+		lineageTag: 4864e7af-aaa9-4c06-983b-ec77bc474e50
+		sourceLineageTag: OrderQty
+		summarizeBy: sum
+		sourceColumn: OrderQty
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		lineageTag: 13c1369e-a78f-4722-af75-221d5a4912b1
+		sourceLineageTag: UnitPrice
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitPriceDiscount
+		dataType: double
+		lineageTag: b49d378f-dbff-4b84-a151-5839efba92f9
+		sourceLineageTag: UnitPriceDiscount
+		summarizeBy: sum
+		sourceColumn: UnitPriceDiscount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LineRevenue
+		dataType: double
+		lineageTag: e3e94745-c1c0-4f67-9265-48fde8c678a2
+		sourceLineageTag: LineRevenue
+		summarizeBy: sum
+		sourceColumn: LineRevenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitCost
+		dataType: double
+		lineageTag: a8b413af-4222-4350-bffd-58c0946cf21b
+		sourceLineageTag: UnitCost
+		summarizeBy: sum
+		sourceColumn: UnitCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LineCost
+		dataType: double
+		lineageTag: 58d3e892-8944-469c-96ec-20742d721a7b
+		sourceLineageTag: LineCost
+		summarizeBy: sum
+		sourceColumn: LineCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LineMargin
+		dataType: double
+		lineageTag: 4bbf4ed7-5c04-495b-9695-4eb0ff0090ee
+		sourceLineageTag: LineMargin
+		summarizeBy: sum
+		sourceColumn: LineMargin
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CostSource
+		dataType: string
+		lineageTag: 3d14e402-6140-49e5-8b0e-09f1a2a006de
+		sourceLineageTag: CostSource
+		summarizeBy: none
+		sourceColumn: CostSource
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_sales_order_line = entity
+		mode: directLake
+		source
+			entityName: fact_sales_order_line
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_Gold'
+

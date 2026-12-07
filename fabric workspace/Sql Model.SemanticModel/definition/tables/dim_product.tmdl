@@ -1,0 +1,107 @@
+table dim_product
+	lineageTag: f3fb05af-6148-4759-802b-1101b293d42c
+	sourceLineageTag: [dbo].[dim_product]
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b952471-fe27-443e-af51-b345c4c1901f
+		sourceLineageTag: ProductKey
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductNumber
+		dataType: string
+		lineageTag: 0d7c49df-7cad-49d0-884d-49a9e6e24e1c
+		sourceLineageTag: ProductNumber
+		summarizeBy: none
+		sourceColumn: ProductNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: afa08e9d-ed46-42d6-9ea1-7d37fa2a8b95
+		sourceLineageTag: ProductName
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: a5fadf0c-1519-4bb6-951f-6cefec389b5f
+		sourceLineageTag: Category
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcategory
+		dataType: string
+		lineageTag: 6db47be5-1864-4075-8d28-99bc22dd020b
+		sourceLineageTag: Subcategory
+		summarizeBy: none
+		sourceColumn: Subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column Color
+		dataType: string
+		lineageTag: 937833de-8ac2-40ec-9943-743f103970bb
+		sourceLineageTag: Color
+		summarizeBy: none
+		sourceColumn: Color
+
+		annotation SummarizationSetBy = Automatic
+
+	column SellStatus
+		dataType: string
+		lineageTag: 0558f2a5-b3d1-44ce-a631-cf48e295bc0d
+		sourceLineageTag: SellStatus
+		summarizeBy: none
+		sourceColumn: SellStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrentListPrice
+		dataType: double
+		lineageTag: 3f976c2b-62b2-4ff7-b798-45f237960fa6
+		sourceLineageTag: CurrentListPrice
+		summarizeBy: none
+		sourceColumn: CurrentListPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CurrentStandardCost
+		dataType: double
+		lineageTag: a90bfb6c-404e-4d20-8c9c-01d29a4ba1ab
+		sourceLineageTag: CurrentStandardCost
+		summarizeBy: none
+		sourceColumn: CurrentStandardCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HasCurrentCostPeriod
+		dataType: int64
+		formatString: 0
+		lineageTag: 828b92cd-69c2-4bdd-8806-a87b9ca55dbb
+		sourceLineageTag: HasCurrentCostPeriod
+		summarizeBy: none
+		sourceColumn: HasCurrentCostPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_product = entity
+		mode: directLake
+		source
+			entityName: dim_product
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_Gold'
+

@@ -1,0 +1,48 @@
+table dim_territory
+	lineageTag: c2046b25-432e-4110-97d0-7fccc21c00c7
+	sourceLineageTag: [dbo].[dim_territory]
+
+	column TerritoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: fb62bbca-3b63-486d-94fc-81a1de829d7a
+		sourceLineageTag: TerritoryKey
+		summarizeBy: none
+		sourceColumn: TerritoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Territory
+		dataType: string
+		lineageTag: 8d948708-5bae-4d40-9fd6-1a2ac68adc4d
+		sourceLineageTag: Territory
+		summarizeBy: none
+		sourceColumn: Territory
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryRegionCode
+		dataType: string
+		lineageTag: e962dd11-097c-4bc6-94ae-5e93c8172da7
+		sourceLineageTag: CountryRegionCode
+		summarizeBy: none
+		sourceColumn: CountryRegionCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column TerritoryGroup
+		dataType: string
+		lineageTag: 79b79e9f-7821-408b-8b19-8d24c0aaa722
+		sourceLineageTag: TerritoryGroup
+		summarizeBy: none
+		sourceColumn: TerritoryGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_territory = entity
+		mode: directLake
+		source
+			entityName: dim_territory
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_Gold'
+

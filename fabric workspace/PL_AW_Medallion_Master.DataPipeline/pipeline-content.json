@@ -1,0 +1,213 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "parameters": {
+            "tables": [
+              {
+                "schema": "Sales",
+                "table": "SalesOrderHeader"
+              },
+              {
+                "schema": "Sales",
+                "table": "SalesOrderDetail"
+              },
+              {
+                "schema": "Sales",
+                "table": "Customer"
+              },
+              {
+                "schema": "Sales",
+                "table": "SalesTerritory"
+              },
+              {
+                "schema": "Sales",
+                "table": "SalesPerson"
+              },
+              {
+                "schema": "Person",
+                "table": "Person"
+              },
+              {
+                "schema": "Production",
+                "table": "Product"
+              },
+              {
+                "schema": "Production",
+                "table": "ProductSubcategory"
+              },
+              {
+                "schema": "Production",
+                "table": "ProductCategory"
+              },
+              {
+                "schema": "Sales",
+                "table": "SpecialOffer"
+              },
+              {
+                "schema": "Purchasing",
+                "table": "ShipMethod"
+              },
+              {
+                "schema": "Person",
+                "table": "Address",
+                "query": "SELECT AddressID, AddressLine1, AddressLine2, City, StateProvinceID, PostalCode, rowguid, ModifiedDate FROM Person.Address"
+              },
+              {
+                "schema": "Sales",
+                "table": "Store",
+                "query": "SELECT BusinessEntityID, Name, SalesPersonID, rowguid, ModifiedDate FROM Sales.Store"
+              },
+              {
+                "schema": "Sales",
+                "table": "SalesTerritoryHistory"
+              },
+              {
+                "schema": "Production",
+                "table": "ProductCostHistory"
+              }
+            ]
+          },
+          "waitOnCompletion": true,
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "pipelineId": "bad30b15-e9ec-8d68-4615-0d1bc85edc64",
+          "operationType": "InvokeFabricPipeline"
+        },
+        "externalReferences": {
+          "connection": "8f77e7fd-55bd-4eab-896c-9234a9ff7986"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Invoke Bronze_Ingest",
+        "dependsOn": []
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "fe3a27c8-3bea-addf-44e6-f59afcb130d5",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 120,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Silver",
+        "dependsOn": [
+          {
+            "activity": "Bronze_Audit",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "946f3dbd-438b-b434-41e7-7208163d65d6",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Gold",
+        "dependsOn": [
+          {
+            "activity": "Silver",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "775e8eaa-7aa6-b1de-462f-c3194ef6b98a",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "QC",
+        "dependsOn": [
+          {
+            "activity": "Gold",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "d80fcece-4195-9b4f-41d8-081f049d552d",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 120,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Bronze_Audit",
+        "dependsOn": [
+          {
+            "activity": "Invoke Bronze_Ingest",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Office365Email",
+        "typeProperties": {
+          "body": "<p>@{concat('Pipeline ', pipeline().PipelineName, ' failed. Run ID: ', pipeline().RunId)}</p>",
+          "to": "AishaMomin@ShaddyOutlaw667.onmicrosoft.com",
+          "subject": "AW Fabric medallion"
+        },
+        "externalReferences": {
+          "connection": "1c6079b7-7734-4cf0-beed-365aac981b0c"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Email_On_Failure",
+        "dependsOn": [
+          {
+            "activity": "QC",
+            "dependencyConditions": [
+              "Failed",
+              "Skipped"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "PL_Bronze_Ingest"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bad30b15-e9ec-8d68-4615-0d1bc85edc64"
+  }
+}

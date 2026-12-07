@@ -1,0 +1,71 @@
+table sales_by_product_pyspark
+	lineageTag: 344fbe37-500e-4959-b8c5-ac4ccf5134e7
+	sourceLineageTag: [dbo].[sales_by_product_pyspark]
+
+	column SalesOrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: f1c66d85-10c7-4c55-ac9f-b2757363e122
+		sourceLineageTag: SalesOrderID
+		summarizeBy: count
+		sourceColumn: SalesOrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesOrderDetailID
+		dataType: int64
+		formatString: 0
+		lineageTag: 8846cbe0-9b68-4797-8ea6-7aacdea6697a
+		sourceLineageTag: SalesOrderDetailID
+		summarizeBy: none
+		sourceColumn: SalesOrderDetailID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8631dd1d-3f2f-4679-a696-45120cda15a2
+		sourceLineageTag: OrderDateTime
+		summarizeBy: none
+		sourceColumn: OrderDateTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: 11113e33-ef14-4caa-9b5c-76eb762336d0
+		sourceLineageTag: ProductName
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderQty
+		dataType: int64
+		formatString: 0
+		lineageTag: e51959bb-3719-4f99-9eef-b81659d08429
+		sourceLineageTag: OrderQty
+		summarizeBy: sum
+		sourceColumn: OrderQty
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineTotal
+		dataType: double
+		lineageTag: 9de4df3d-c451-4bdf-a34c-bad56ea294fb
+		sourceLineageTag: LineTotal
+		summarizeBy: sum
+		sourceColumn: LineTotal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition sales_by_product_pyspark = entity
+		mode: directLake
+		source
+			entityName: sales_by_product_pyspark
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_Gold'
+

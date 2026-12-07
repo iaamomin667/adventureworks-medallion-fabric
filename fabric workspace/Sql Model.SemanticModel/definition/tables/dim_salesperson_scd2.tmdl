@@ -1,0 +1,127 @@
+table dim_salesperson_scd2
+	lineageTag: 648e0cad-a95a-4669-bb19-941f84927d46
+	sourceLineageTag: [dbo].[dim_salesperson_scd2]
+
+	column SalesPersonVersionKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 1de14776-1256-4de6-b608-e68cd0eb3593
+		sourceLineageTag: SalesPersonVersionKey
+		summarizeBy: none
+		sourceColumn: SalesPersonVersionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesPersonID
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b6bb011-aff4-48da-b06a-b217f7eec708
+		sourceLineageTag: SalesPersonID
+		summarizeBy: none
+		sourceColumn: SalesPersonID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesPerson
+		dataType: string
+		lineageTag: 2faee9f5-f156-4373-9e5e-aa11b0b4e462
+		sourceLineageTag: SalesPerson
+		summarizeBy: none
+		sourceColumn: SalesPerson
+
+		annotation SummarizationSetBy = Automatic
+
+	column TerritoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a1bf013-16f9-4322-8bf3-d2b72f4f51b4
+		sourceLineageTag: TerritoryKey
+		summarizeBy: none
+		sourceColumn: TerritoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Territory
+		dataType: string
+		lineageTag: 43931590-2d62-406b-b215-d187f4c6f322
+		sourceLineageTag: Territory
+		summarizeBy: none
+		sourceColumn: Territory
+
+		annotation SummarizationSetBy = Automatic
+
+	column TerritoryGroup
+		dataType: string
+		lineageTag: 588b6d7e-b86b-49fa-aa19-8da16c657097
+		sourceLineageTag: TerritoryGroup
+		summarizeBy: none
+		sourceColumn: TerritoryGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column valid_from
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a8b78d5c-8052-45d5-a0e7-e864344a85ad
+		sourceLineageTag: valid_from
+		summarizeBy: none
+		sourceColumn: valid_from
+
+		annotation SummarizationSetBy = Automatic
+
+	column valid_to
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f1dc5888-1eed-4b02-82d2-39cb25429599
+		sourceLineageTag: valid_to
+		summarizeBy: none
+		sourceColumn: valid_to
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_current
+		dataType: int64
+		formatString: 0
+		lineageTag: 4323f587-b7f4-4d53-9918-b6b8abc61893
+		sourceLineageTag: is_current
+		summarizeBy: none
+		sourceColumn: is_current
+
+		annotation SummarizationSetBy = Automatic
+
+	column version_no
+		dataType: int64
+		formatString: 0
+		lineageTag: 55cfb000-3a89-44a0-b584-d0463107ebf6
+		sourceLineageTag: version_no
+		summarizeBy: none
+		sourceColumn: version_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column version_desc
+		dataType: int64
+		formatString: 0
+		lineageTag: 9470080b-2f1c-47a8-8491-e7c4854e9189
+		sourceLineageTag: version_desc
+		summarizeBy: none
+		sourceColumn: version_desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column RecordSource
+		dataType: string
+		lineageTag: d9cb07df-75bc-4ba5-bcd3-d7b26018a563
+		sourceLineageTag: RecordSource
+		summarizeBy: none
+		sourceColumn: RecordSource
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_salesperson_scd2 = entity
+		mode: directLake
+		source
+			entityName: dim_salesperson_scd2
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_Gold'
+

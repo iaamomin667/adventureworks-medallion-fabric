@@ -1,0 +1,69 @@
+table dim_salesperson
+	lineageTag: 96df4567-97ed-4a98-abf5-cd3d90a7578f
+	sourceLineageTag: [dbo].[dim_salesperson]
+
+	column SalesPersonKey
+		dataType: int64
+		formatString: 0
+		lineageTag: d822748c-c4b3-45f0-b14b-a4710c524964
+		sourceLineageTag: SalesPersonKey
+		summarizeBy: none
+		sourceColumn: SalesPersonKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesPerson
+		dataType: string
+		lineageTag: b40dad47-b13f-4757-af6d-8fbe5c63ac14
+		sourceLineageTag: SalesPerson
+		summarizeBy: none
+		sourceColumn: SalesPerson
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrentTerritory
+		dataType: string
+		lineageTag: 187a0270-ec7c-4a0b-a531-b8f8195bea23
+		sourceLineageTag: CurrentTerritory
+		summarizeBy: none
+		sourceColumn: CurrentTerritory
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrentTerritoryGroup
+		dataType: string
+		lineageTag: bc1a6059-4cdc-46fe-bd28-25b6668f5bb0
+		sourceLineageTag: CurrentTerritoryGroup
+		summarizeBy: none
+		sourceColumn: CurrentTerritoryGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesQuota
+		dataType: double
+		lineageTag: afd65db9-53f6-43c7-9d12-4fdf0c26eb76
+		sourceLineageTag: SalesQuota
+		summarizeBy: sum
+		sourceColumn: SalesQuota
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TerritoryAssignments
+		dataType: int64
+		formatString: 0
+		lineageTag: 374c1366-e547-4c65-a54b-c4d8c054800b
+		sourceLineageTag: TerritoryAssignments
+		summarizeBy: sum
+		sourceColumn: TerritoryAssignments
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_salesperson = entity
+		mode: directLake
+		source
+			entityName: dim_salesperson
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_Gold'
+

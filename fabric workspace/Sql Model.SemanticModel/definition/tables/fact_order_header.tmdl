@@ -1,0 +1,173 @@
+table fact_order_header
+	lineageTag: fce25a46-e80b-4525-a444-11a977445175
+	sourceLineageTag: [dbo].[fact_order_header]
+
+	column SalesOrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: 585169d2-fb69-469b-872e-fc0bbdbc0f0b
+		sourceLineageTag: SalesOrderID
+		summarizeBy: count
+		sourceColumn: SalesOrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesOrderNumber
+		dataType: string
+		lineageTag: d369fd68-2c9c-4437-9629-b832d02dd1ad
+		sourceLineageTag: SalesOrderNumber
+		summarizeBy: none
+		sourceColumn: SalesOrderNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e3169836-c546-4f03-b2d1-c859053b2935
+		sourceLineageTag: OrderDate
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f1e0f27-ab39-4d38-9399-f34d3ddee1e6
+		sourceLineageTag: CustomerKey
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesPersonKey
+		dataType: int64
+		formatString: 0
+		lineageTag: a1f86792-c3e2-4c57-ad06-2c3580c8440e
+		sourceLineageTag: SalesPersonKey
+		summarizeBy: none
+		sourceColumn: SalesPersonKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column TerritoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 1782c310-66a5-4d15-a61b-5b4113894545
+		sourceLineageTag: TerritoryKey
+		summarizeBy: none
+		sourceColumn: TerritoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channel
+		dataType: string
+		lineageTag: f3ed0776-e6b5-4210-8e49-074ca7acf7c8
+		sourceLineageTag: Channel
+		summarizeBy: none
+		sourceColumn: Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderStatus
+		dataType: string
+		lineageTag: fc55e390-ee92-493c-a533-8af33723580e
+		sourceLineageTag: OrderStatus
+		summarizeBy: none
+		sourceColumn: OrderStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column HeaderSubTotal
+		dataType: double
+		lineageTag: 764b7bee-451a-4eff-aa3d-ca77c510014c
+		sourceLineageTag: HeaderSubTotal
+		summarizeBy: sum
+		sourceColumn: HeaderSubTotal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TaxAmt
+		dataType: double
+		lineageTag: 56054755-c513-46ef-b68e-f99ea5652996
+		sourceLineageTag: TaxAmt
+		summarizeBy: sum
+		sourceColumn: TaxAmt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Freight
+		dataType: double
+		lineageTag: 77c9b8e2-de9b-4f6f-9e14-4cad816dd843
+		sourceLineageTag: Freight
+		summarizeBy: sum
+		sourceColumn: Freight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TotalDue
+		dataType: double
+		lineageTag: 0ce03a4a-f620-40f6-9d14-9670cc72f7ea
+		sourceLineageTag: TotalDue
+		summarizeBy: sum
+		sourceColumn: TotalDue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LineCount
+		dataType: int64
+		formatString: 0
+		lineageTag: cb23e354-97ca-48a1-a798-23972495dea4
+		sourceLineageTag: LineCount
+		summarizeBy: sum
+		sourceColumn: LineCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineSum
+		dataType: double
+		lineageTag: 41f58842-0ea3-4952-8c3a-9c1ec76a30c7
+		sourceLineageTag: LineSum
+		summarizeBy: sum
+		sourceColumn: LineSum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ReconDifference
+		dataType: double
+		lineageTag: c7047f6c-5ea2-4622-aa07-2e08c4d8b5a4
+		sourceLineageTag: ReconDifference
+		summarizeBy: sum
+		sourceColumn: ReconDifference
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ReconStatus
+		dataType: string
+		lineageTag: 350e6d7d-c78a-4a28-966a-89b91bc2cda3
+		sourceLineageTag: ReconStatus
+		summarizeBy: none
+		sourceColumn: ReconStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_order_header = entity
+		mode: directLake
+		source
+			entityName: fact_order_header
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_Gold'
+

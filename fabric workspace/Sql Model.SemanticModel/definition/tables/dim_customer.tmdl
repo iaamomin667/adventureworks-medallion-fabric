@@ -1,0 +1,115 @@
+table dim_customer
+	lineageTag: 4db846ce-0d2d-4d7e-bb41-999eed655632
+	sourceLineageTag: [dbo].[dim_customer]
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 2aab4d83-95b4-43db-8859-19f2b1175b3d
+		sourceLineageTag: CustomerKey
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountNumber
+		dataType: string
+		lineageTag: 34b079ed-da48-4cbb-b405-07f2c20946f1
+		sourceLineageTag: AccountNumber
+		summarizeBy: none
+		sourceColumn: AccountNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerType
+		dataType: string
+		lineageTag: 54ca06f3-7fd1-4439-b3b0-d2091424820f
+		sourceLineageTag: CustomerType
+		summarizeBy: none
+		sourceColumn: CustomerType
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		lineageTag: 50a09c6f-3bcb-4fff-a880-603860ebe201
+		sourceLineageTag: CustomerName
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerLabel
+		dataType: string
+		lineageTag: fa1dc84c-905c-4ec9-ace9-eb1f61fb4745
+		sourceLineageTag: CustomerLabel
+		summarizeBy: none
+		sourceColumn: CustomerLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreContactName
+		dataType: string
+		lineageTag: c90c6a36-0d3e-4312-adcb-8a6db93f34f0
+		sourceLineageTag: StoreContactName
+		summarizeBy: none
+		sourceColumn: StoreContactName
+
+		annotation SummarizationSetBy = Automatic
+
+	column NaturalKey
+		dataType: string
+		lineageTag: d3e59dfd-009a-4963-864d-646b40598acb
+		sourceLineageTag: NaturalKey
+		summarizeBy: none
+		sourceColumn: NaturalKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column RecordsForNaturalKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 8118a603-5f8d-4cac-ab15-6222248829e7
+		sourceLineageTag: RecordsForNaturalKey
+		summarizeBy: count
+		sourceColumn: RecordsForNaturalKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsMasterRecord
+		dataType: int64
+		formatString: 0
+		lineageTag: 528ca9c5-2bbf-47a7-9d36-d4f070e7ac12
+		sourceLineageTag: IsMasterRecord
+		summarizeBy: sum
+		sourceColumn: IsMasterRecord
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderCount
+		dataType: int64
+		formatString: 0
+		lineageTag: c2084864-55a0-4a3c-925f-92e26765f145
+		sourceLineageTag: OrderCount
+		summarizeBy: sum
+		sourceColumn: OrderCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastOrderDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3d3c4284-58ef-4a3f-a74a-a05e1cbea37b
+		sourceLineageTag: LastOrderDate
+		summarizeBy: none
+		sourceColumn: LastOrderDate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_customer = entity
+		mode: directLake
+		source
+			entityName: dim_customer
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_Gold'
+

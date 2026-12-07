@@ -1,0 +1,227 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "ForEach",
+        "typeProperties": {
+          "items": {
+            "value": "@pipeline().parameters.tables",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "type": "Copy",
+              "typeProperties": {
+                "source": {
+                  "type": "SqlServerSource",
+                  "sqlReaderQuery": {
+                    "value": "@if(contains(item(), 'query'), item().query, concat('SELECT * FROM ', item().schema, '.', item().table))",
+                    "type": "Expression"
+                  },
+                  "partitionOption": "None",
+                  "queryTimeout": "02:00:00",
+                  "additionalColumns": [
+                    {
+                      "name": "_source_system",
+                      "value": "AdventureWorks2025"
+                    },
+                    {
+                      "name": "_source_tabl",
+                      "value": {
+                        "value": "@{item().schema}.@{item().table}",
+                        "type": "Expression"
+                      }
+                    },
+                    {
+                      "name": "_batch_id",
+                      "value": {
+                        "value": "@{pipeline().RunId}",
+                        "type": "Expression"
+                      }
+                    },
+                    {
+                      "name": "_ingested_at",
+                      "value": {
+                        "value": "@{utcNow()}",
+                        "type": "Expression"
+                      }
+                    }
+                  ],
+                  "datasetSettings": {
+                    "type": "SqlServerTable",
+                    "typeProperties": {
+                      "database": "AdventureWorks2025"
+                    },
+                    "schema": [],
+                    "externalReferences": {
+                      "connection": "8f0014ed-7896-406d-a119-7faba907f29d"
+                    },
+                    "annotations": []
+                  }
+                },
+                "sink": {
+                  "type": "LakehouseTableSink",
+                  "tableActionOption": "OverwriteSchema",
+                  "applyVOrder": false,
+                  "enableTimestampNtz": false,
+                  "partitionOption": "None",
+                  "datasetSettings": {
+                    "type": "LakehouseTable",
+                    "typeProperties": {
+                      "schema": "dbo",
+                      "table": {
+                        "value": "@toLower(concat(item().schema,'_',item().table))",
+                        "type": "Expression"
+                      }
+                    },
+                    "schema": [],
+                    "linkedService": {
+                      "name": "LH_Bronze",
+                      "properties": {
+                        "type": "Lakehouse",
+                        "typeProperties": {
+                          "artifactId": "51c1218e-3337-a29e-4f96-526bb5fc74f5",
+                          "workspaceId": "00000000-0000-0000-0000-000000000000",
+                          "rootFolder": "Tables"
+                        },
+                        "annotations": []
+                      }
+                    },
+                    "annotations": []
+                  }
+                },
+                "translator": {
+                  "type": "TabularTranslator",
+                  "typeConversion": true,
+                  "typeConversionSettings": {
+                    "allowDataTruncation": true,
+                    "treatBooleanAsNumber": false
+                  }
+                },
+                "enableStaging": false
+              },
+              "policy": {
+                "timeout": "0.01:00:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 60,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "Copy_Table",
+              "dependsOn": []
+            }
+          ]
+        },
+        "name": "ForEach1",
+        "dependsOn": [
+          {
+            "activity": "Precheck_SQL_Source",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Lookup",
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "sqlReaderQuery": "SELECT 1 AS ok",
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00"
+          },
+          "datasetSettings": {
+            "type": "SqlServerTable",
+            "typeProperties": {
+              "database": "AdventureWorks2025"
+            },
+            "schema": [],
+            "externalReferences": {
+              "connection": "8f0014ed-7896-406d-a119-7faba907f29d"
+            },
+            "annotations": []
+          }
+        },
+        "policy": {
+          "timeout": "0.00:10:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 120,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Precheck_SQL_Source",
+        "dependsOn": []
+      }
+    ],
+    "parameters": {
+      "tables": {
+        "type": "array",
+        "defaultValue": [
+          {
+            "schema": "Sales",
+            "table": "SalesOrderHeader"
+          },
+          {
+            "schema": "Sales",
+            "table": "SalesOrderDetail"
+          },
+          {
+            "schema": "Sales",
+            "table": "Customer"
+          },
+          {
+            "schema": "Sales",
+            "table": "SalesTerritory"
+          },
+          {
+            "schema": "Sales",
+            "table": "SalesPerson"
+          },
+          {
+            "schema": "Person",
+            "table": "Person"
+          },
+          {
+            "schema": "Production",
+            "table": "Product"
+          },
+          {
+            "schema": "Production",
+            "table": "ProductSubcategory"
+          },
+          {
+            "schema": "Production",
+            "table": "ProductCategory"
+          },
+          {
+            "schema": "Sales",
+            "table": "SpecialOffer"
+          },
+          {
+            "schema": "Purchasing",
+            "table": "ShipMethod"
+          },
+          {
+            "schema": "Person",
+            "table": "Address",
+            "query": "SELECT AddressID, AddressLine1, AddressLine2, City, StateProvinceID, PostalCode, rowguid, ModifiedDate FROM Person.Address"
+          },
+          {
+            "schema": "Sales",
+            "table": "Store",
+            "query": "SELECT BusinessEntityID, Name, SalesPersonID, rowguid, ModifiedDate FROM Sales.Store"
+          },
+          {
+            "schema": "Sales",
+            "table": "SalesTerritoryHistory"
+          },
+          {
+            "schema": "Production",
+            "table": "ProductCostHistory"
+          }
+        ]
+      }
+    }
+  }
+}
