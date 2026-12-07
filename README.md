@@ -2,7 +2,7 @@
 
 A production-style data platform that loads **AdventureWorks** sales data from an on-premises **SQL Server** through the **on-premises data gateway** into a **Bronze → Silver → Gold** lakehouse on **Microsoft Fabric**. It builds a star schema for **Direct Lake** reporting in Power BI and runs **data-quality gates** along the way. One master pipeline orchestrates everything. It runs **every day at 5:00 AM Central**, retries temporary failures and sends an **email alert** if anything fails. The Fabric workspace is synced to this repo through **Git integration**, so every notebook and pipeline definition is versioned here.
 
-![Microsoft Fabric](https://img.shields.io/badge/Microsoft%20Fabric-0078D4?logo=microsoft&logoColor=white) ![Data Factory pipelines](https://img.shields.io/badge/Data%20Factory%20Pipelines-0078D4) ![PySpark](https://img.shields.io/badge/PySpark-E25A1C?logo=apachespark&logoColor=white) ![Delta Lake](https://img.shields.io/badge/Delta%20Lake-00ADD4) ![OneLake](https://img.shields.io/badge/OneLake-0078D4) ![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927?logo=microsoftsqlserver&logoColor=white) ![Power BI](https://img.shields.io/badge/Power%20BI%20%2F%20Direct%20Lake-F2C811?logo=powerbi&logoColor=black) ![Git](https://img.shields.io/badge/Git%20integration-F05032?logo=git&logoColor=white)
+**Tech stack:** Microsoft Fabric · Fabric Data Pipelines · PySpark · Delta Lake · OneLake · SQL Server · Power BI (Direct Lake) · Git integration
 
 ---
 
